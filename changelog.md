@@ -1,0 +1,1 @@
+# Jotchua Bot - Changelog

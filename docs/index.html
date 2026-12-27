@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Jotchua-bot | Docs</title>
+        <link rel="icon" type="image/png" href="assets/jot.svg" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/reset-css@5.0.2/reset.min.css"
+            type="text/css"
+        />
+        <link rel="stylesheet" href="./css/styles.css" type="text/css" />
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a class="logo" href="">Jotchua Bot</a>
+                <a class="logo-mobile" href="">
+                    <img src="assets/jot.svg" alt="" />
+                </a>
+                <div class="links">
+                    <a class="link" href="#comandos">Comandos</a>
+                    <a class="link" href="#equipe">Equipe</a>
+                    <a
+                        href="https://discord.com/api/oauth2/authorize?client_id=1030981696528584795&permissions=0&scope=bot"
+                        target="_blank"
+                        class="btn btn-white"
+                        >Adicionar Bot</a
+                    >
+                </div>
+            </nav>
+        </header>
+        <main>
+            <section class="banner">
+                <p class="title">
+                    Um bot para Discord repleto de recursos <br />
+                    para <span id="changeText">melhorar</span> seu servidor.
+                </p>
+                <a
+                    href="https://discord.com/api/oauth2/authorize?client_id=1030981696528584795&permissions=0&scope=bot"
+                    target="_blank"
+                    class="btn btn-white btn-glow-white"
+                    >Convide Jotchua!</a
+                >
+            </section>
+            <section id="comandos" class="comandos">
+                <div class="content">
+                    <div class="jotchua-hero">
+                        <img src="assets/jotchua.jpg" alt="" />
+                        <p class="divider"></p>
+                        <p class="title">Comandos Jotchua</p>
+                    </div>
+                    <div class="comandos-class">
+                        <div class="class">
+                            <p class="title">Comandos Básicos</p>
+                            <p class="subtitle">
+                                Comandos que podem ajudar o administrador do
+                                discord com os membros ou apenas jogue um dado
+                            </p>
+                        </div>
+                        <div class="class">
+                            <p class="title">Role Play</p>
+                            <p class="subtitle">
+                                Que tal um jogo monetário? Onde todos os membros
+                                podem trabalhar, ver seu saldo e roubar?
+                            </p>
+                        </div>
+                        <div class="class">
+                            <p class="title">Social</p>
+                            <p class="subtitle">
+                                É possível dar um abraço no seu amigo ou pode
+                                simplesmente dar um socão!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="comandos-lista">
+                <p class="title">Lista de Comandos</p>
+                <p class="subtitle">
+                    Jotchua é um aplicativo, isso significa que os comandos
+                    começam com uma barra <span>/</span>
+                </p>
+
+                <div class="comandos-container">
+                    <div class="categorias">
+                        <div
+                            class="categoria-container"
+                            data-categoria="comandos-basicos"
+                        >
+                            <span class="categoria-content mantis">
+                                Comandos Básicos
+                            </span>
+                            <span class="categoria-amount mantis-darker">
+                                4
+                            </span>
+                        </div>
+                        <div
+                            class="categoria-container"
+                            data-categoria="role-play"
+                        >
+                            <span class="categoria-content aureolin">
+                                Role Play
+                            </span>
+                            <span class="categoria-amount aureolin-darker">
+                                1
+                            </span>
+                        </div>
+                        <div
+                            class="categoria-container"
+                            data-categoria="social"
+                        >
+                            <span class="categoria-content azure">
+                                Social
+                            </span>
+                            <span class="categoria-amount azure-darker">
+                                2
+                            </span>
+                        </div>
+                    </div>
+                    <div class="detalhes" id="detalhes-container">
+                        <div id="comandos-basicos"
+                            class="comandos-basicos exibe"
+                        >
+                            <div class="detalhe-container">
+                                <p class="detalhe-title mantis">
+                                    Exibir lista dos membros
+                                </p>
+                                <div class="detalhe-content">
+                                    <span class="code">membros</span>
+                                    <span class="code-args"></span>
+                                    <p class="descricao">
+                                        Exibe uma listagem dos membros deste
+                                        servidor
+                                    </p>
+                                </div>
+                                <p class="detalhe-exemplo">
+                                    <span>&gt; usuario: /membros</span><br />
+                                    <span
+                                        >&gt; Jotchua: Membros deste
+                                        servidor:</span
+                                    ><br />
+                                    <span>fulano</span><br />
+                                    <span> ciclano</span><br />
+                                    <span> beltrano</span>
+                                </p>
+                            </div>
+                            <div class="detalhe-container">
+                                <p class="detalhe-title mantis">
+                                    Exibir informações sobre um usuário
+                                </p>
+                                <div class="detalhe-content">
+                                    <span class="code">info</span>
+                                    <span class="code-args"
+                                        >usuario | nada</span
+                                    >
+                                    <p class="descricao">
+                                        Jotchua exibe informações sobre um
+                                        usuário especificado ou sobre você, caso
+                                        não informe um usuário.
+                                    </p>
+                                </div>
+                                <p class="detalhe-exemplo">
+                                    <span>&gt; usuario: /info</span><br />
+                                    <span
+                                        >&gt; Jotchua: Informações sobre
+                                        Usuario</span
+                                    ><br />
+                                    <span>Entrou no servidor há 100 dias!</span
+                                    ><br />
+                                </p>
+                            </div>
+                            <div class="detalhe-container">
+                                <p class="detalhe-title mantis">
+                                    Jogar um Dado
+                                </p>
+                                <div class="detalhe-content">
+                                    <span class="code">dado</span>
+                                    <span class="code-args">xdY | vazio</span>
+                                    <p class="descricao">
+                                        Jotchua lança um dado dY x vezes.
+                                    </p>
+                                </div>
+                                <p class="detalhe-exemplo">
+                                    <span>&gt; usuario: /dado 1d20</span><br />
+                                    <span
+                                        >&gt; Jotchua: Eu lancei um dado 1d20
+                                        🎲<br />Lançamento 1: 10</span
+                                    >
+                                </p>
+                            </div>
+                            <div class="detalhe-container">
+                                <p class="detalhe-title mantis">
+                                    Decidir sobre algo
+                                </p>
+                                <div class="detalhe-content">
+                                    <span class="code">decida</span>
+                                    <span class="code-args"
+                                        >isso ou aquilo ou aquele</span
+                                    >
+                                    <p class="descricao">
+                                        Jotchua decide entre as opções que o
+                                        usuário passou.
+                                    </p>
+                                </div>
+                                <p class="detalhe-exemplo">
+                                    <span
+                                        >&gt; usuario: /decida melancia ou manga
+                                        ou cupuaçu</span
+                                    ><br />
+                                    <span
+                                        >&gt; Jotchua: Eu escolho acho que</span
+                                    ><br />
+                                    <span>&gt; Jotchua: melancia</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div id="role-play" class="role-play">
+                            <div class="detalhe-container">
+                                <p class="detalhe-title azure">
+                                    Ranking de Usuários
+                                </p>
+                                <div class="detalhe-content">
+                                    <span class="code">rank</span>
+                                    <p class="descricao">
+                                        Exibe uma lista ordenada pelo xp de cada membro no servidor!
+                                    </p>
+                                </div>
+                                <p class="detalhe-exemplo">
+                                    <span>&gt; usuario: /rank</span
+                                    ><br />
+                                    <span
+                                        >&gt; Jotchua: 👑 Placar de Líderes 👑 <br>
+                                        Estes são os usuários que mais contribuíram para o servidor. <br>
+                                        🥇 fulano - 100 pontos - lvl 1 <br>
+                                        🥈 ciclano - 40 pontos - lvl 0 <br>
+                                        🥉 beltrano - 25 pontos - lvl 0 <br>
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                        <div id="social" class="social">
+                            <div class="detalhe-container">
+                                <p class="detalhe-title azure">
+                                    Abraçar um usuário
+                                </p>
+                                <div class="detalhe-content">
+                                    <span class="code">abracar</span>
+                                    <span class="code-args">usuario</span>
+                                    <p class="descricao">
+                                        Você abraça o usuário informado. Que
+                                        fofo!
+                                    </p>
+                                </div>
+                                <p class="detalhe-exemplo">
+                                    <span>&gt; usuario: /abracar ciclano</span
+                                    ><br />
+                                    <span
+                                        >&gt; Jotchua: Temporada de abraços<br />
+                                        usuário abraçou ciclano, que fofo!
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="detalhe-container">
+                                <p class="detalhe-title azure">
+                                    Bater em um usuário
+                                </p>
+                                <div class="detalhe-content">
+                                    <span class="code">tapa</span>
+                                    <span class="code-args">usuario</span>
+                                    <p class="descricao">
+                                        Você não se conteve e sentou a porrada
+                                        no usuario informado.
+                                    </p>
+                                </div>
+                                <p class="detalhe-exemplo">
+                                    <span>&gt; usuário: /tapa ciclano</span
+                                    ><br />
+                                    <span
+                                        >&gt; Jotchua: CHAMA PRA PORRADA<br />
+                                        usuário sentou a porrada em ciclano!
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="equipe" class="equipe">
+                <p class="title">Equipe</p>
+                <p class="subtitle">Equipe responsável pelo Jotchua!</p>
+                <div class="lista-equipe">
+                    <div class="pessoa">
+                        <a href="https://github.com/pedrozle" target="_blank">
+                            <img src="https://github.com/pedrozle.png" alt="" />
+                        </a>
+                        <p>João Pedro</p>
+                        <div class="social-links">
+                            <a
+                                href="https://twitter.com/pedrozle"
+                                target="_blank"
+                            >
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    fill="currentColor"
+                                    class="bi bi-twitter"
+                                    viewBox="0 0 16 16"
+                                >
+                                    <path
+                                        d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
+                                    />
+                                </svg>
+                            </a>
+                            <a
+                                href="https://linkedin.com/in/pedrozle"
+                                target="_blank"
+                            >
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    fill="currentColor"
+                                    class="bi bi-linkedin"
+                                    viewBox="0 0 16 16"
+                                >
+                                    <path
+                                        d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"
+                                    />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="pessoa">
+                        <a
+                            href="https://github.com/carlosdoceu"
+                            target="_blank"
+                        >
+                            <img
+                                src="https://github.com/carlosdoceu.png"
+                                alt=""
+                            />
+                        </a>
+                        <p>Carlos Omar</p>
+                        <div class="social-links">
+                            <a href="">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    fill="currentColor"
+                                    class="bi bi-twitter"
+                                    viewBox="0 0 16 16"
+                                >
+                                    <path
+                                        d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
+                                    />
+                                </svg>
+                            </a>
+                            <a href="">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    fill="currentColor"
+                                    class="bi bi-linkedin"
+                                    viewBox="0 0 16 16"
+                                >
+                                    <path
+                                        d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"
+                                    />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="pessoa">
+                        <a href="https://github.com/Daniel9D" target="_blank">
+                            <img src="https://github.com/Daniel9D.png" alt="" />
+                        </a>
+                        <p>Daniel Costa</p>
+                        <div class="social-links">
+                            <a href="">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    fill="currentColor"
+                                    class="bi bi-twitter"
+                                    viewBox="0 0 16 16"
+                                >
+                                    <path
+                                        d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
+                                    />
+                                </svg>
+                            </a>
+                            <a href="">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    fill="currentColor"
+                                    class="bi bi-linkedin"
+                                    viewBox="0 0 16 16"
+                                >
+                                    <path
+                                        d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"
+                                    />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="pessoa">
+                        <a
+                            href="https://github.com/thaniabeatriz"
+                            target="_blank"
+                        >
+                            <img
+                                src="https://github.com/thaniabeatriz.png"
+                                alt=""
+                            />
+                        </a>
+                        <p>Thânia Beatriz</p>
+                        <div class="social-links">
+                            <a href="">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    fill="currentColor"
+                                    class="bi bi-twitter"
+                                    viewBox="0 0 16 16"
+                                >
+                                    <path
+                                        d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
+                                    />
+                                </svg>
+                            </a>
+                            <a href="">
+                                <svg
+                                    class="link-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    fill="currentColor"
+                                    class="bi bi-linkedin"
+                                    viewBox="0 0 16 16"
+                                >
+                                    <path
+                                        d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"
+                                    />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <div class="footer-content">
+                <div class="footer-title">
+                    <p>Jotchua Bot</p>
+                    <span>&copy; 2022-2023</span>
+                </div>
+                <div class="footer-contato">
+                    <p>Contato</p>
+                    <a href="https://twitter.com/pedrozle" target="_blank">
+                        <svg
+                            class="link-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            fill="currentColor"
+                            class="bi bi-twitter"
+                            viewBox="0 0 16 16"
+                        >
+                            <path
+                                d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
+                            />
+                        </svg>
+                        Twitter
+                    </a>
+                </div>
+                <p>v2.1.2</p>
+            </div>
+        </footer>
+        <script type="module" src="js/scripts.js"></script>
+    </body>
+</html>
