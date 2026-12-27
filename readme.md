@@ -8,7 +8,7 @@ Feio e Fofo!
 
 ### Preparação
 
-Este projeto utiliza como base a biblioteca [Discord](https://discord.com) como base para o servidor. Utiliza também as bibliotecas [Pymongo](https://pypi.org/project/pymongo/) para abrir conexões com o banco de dados.
+O bot utiliza `discord.py` para os comandos do Discord, PyMongo para armazenar XP no MongoDB, `aiohttp` para consultar imagens e `python-dotenv` para carregar a configuração do arquivo `.env`.
 
 #### Documentação
 
@@ -20,7 +20,7 @@ Este projeto utiliza como base a biblioteca [Discord](https://discord.com) como 
 ## Instalação
 
 > [!IMPORTANT]
-> Para executar este projeto, verifique os requisitos de instalação presentes no arquivo `Pipfile`. Este projeto utiliza a instalação a partir do [Pipenv](https://github.com/pypa/pipenv?tab=readme-ov-file#installation).
+> Use a versão de Python indicada no `Pipfile` (atualmente 3.14.6), Pipenv e uma instância do MongoDB. O Docker Compose incluído pode iniciar o banco localmente.
 
 Para executar a instalação dos pacotes necessários para o funcionamento do sistema, primeiro verifique se o `pipenv` está instalado.
 
@@ -28,13 +28,25 @@ Para executar a instalação dos pacotes necessários para o funcionamento do si
 pipenv --version
 ```
 
-Caso esteja instalado em sua máquina poderá prosseguir com a instalação das dependências
+Instale as dependências a partir do lockfile:
 
 ```
-pipenv install
+pipenv sync
 ```
 
-após executar a instalação, execute o código abaixo para iniciar o servidor
+Copie o exemplo de configuração no PowerShell e preencha suas credenciais:
+
+```powershell
+Copy-Item .env.sample .env
+```
+
+Para usar o MongoDB local definido no projeto:
+
+```powershell
+docker compose up -d mongo
+```
+
+Com o banco disponível e o `.env` configurado, inicie o bot:
 
 ```
 pipenv run python main.py
@@ -42,17 +54,28 @@ pipenv run python main.py
 
 # Documentação
 
-A documentação do Jotchua-Bot poderá ser encontrada [neste link](https://pedrozle.github.io/jotchua-bot/), mas abaixo é possível conhecer os comando básicos:
+O catálogo de comandos fica em [docs/index.html](docs/index.html). Para visualizá-lo localmente:
 
-> [!NOTE]  
+```powershell
+pipenv run python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Abra `http://127.0.0.1:8000` no navegador. O site usa arquivos estáticos e não precisa do bot em execução.
+
+> [!NOTE]
 > Os comandos são comandos de barra do Discord: digite `/` para selecioná-los. 😊
 
 ### Configuração e execução
 
 Copie `.env.sample` para `.env` e preencha as credenciais do Discord e do MongoDB.
-`DEBUG=true` seleciona `BOT_TOKEN_DEV`; `DEBUG=false` seleciona `BOT_TOKEN`.
+O exemplo usa `DEBUG=false`, que seleciona `BOT_TOKEN`. Para separar o token de desenvolvimento, adicione `BOT_TOKEN_DEV` ao `.env` e altere para `DEBUG=true`.
 `DB_NAME` define o banco (padrão: `jotchua_bot`) e `DB_AUTH_SOURCE` define o banco de autenticação (padrão: `admin`).
+Com o Docker Compose incluído, use `DB_SERVER=localhost:27017`. Preencha `DB_USER` e `DB_PASS` com as credenciais usadas pelo serviço MongoDB.
+As variáveis já definidas no ambiente têm prioridade sobre o `.env`.
 Ative os intents **Server Members** e **Message Content** no portal do Discord, conforme os intents usados pelo bot.
+Convide a aplicação com os escopos `bot` e `applications.commands` e permita ao bot ver o canal, enviar mensagens e incorporar links onde os comandos serão usados.
+
+O serviço opcional `mongo-express` pode ser iniciado com `docker compose up -d mongo-express` após definir `ME_USER` e `ME_PASS` no `.env`.
 
 Os logs do bot, do Discord e dos serviços usam `logging`, com a configuração padrão do `discord.py`.
 Falhas de inicialização são registradas e propagadas; falhas durante comandos recebem uma resposta de erro sem responder novamente à interação inicial.
@@ -105,3 +128,15 @@ pipenv run python -m compileall -q main.py config.py src
 ```
 
 As extensões de `src/comandos` são carregadas na inicialização conforme a lista `cogs` de `main.py`.
+
+### Adicionar comandos
+
+Escolha o cog conforme a responsabilidade do comando: consultas em `information.py`, brincadeiras em `fun.py`, interações entre membros em `social.py` e classificação por XP em `ranking.py`.
+Ao criar uma categoria, forneça a função assíncrona `setup(bot)` e registre o módulo na lista `cogs` de `main.py`.
+Atualize este catálogo e o site em `docs/` junto com a mudança.
+
+### Comando desatualizado no Discord
+
+Reinicie o bot após alterar os comandos. A inicialização carrega os quatro cogs e sincroniza os oito comandos com o Discord.
+Se o cliente ainda mostrar uma versão antiga, recarregue o Discord e selecione o comando novamente no menu `/`.
+Confira os logs de sincronização caso o problema continue.
