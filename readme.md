@@ -47,14 +47,6 @@ A documentação do Jotchua-Bot poderá ser encontrada [neste link](https://pedr
 > [!NOTE]  
 > Os comandos são comandos de barra do Discord: digite `/` para selecioná-los. 😊
 
-### Comandos básicos
-
-| Ação                        | Comando                                 | Resultado                                                                                                     |
-| --------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Listar membros              | `membros`                               | Exibe uma lista de todos os membros neste servidor                                                            |
-| Informação sobre um usuário | `info <nada ou apelido >`               | Exibe informações sobre você (caso não envie nenhum apelido) ou sobre um usuário com aquele (apelido/nome/id) |                                               |
-| Jotchua Decide              | `decida arg_1 ou arg_2 ou ... ou arg_n` | Escolhe para você um dos dois argumentos que foram passados para ele (pode passar mais de 2 argumentos)       |
-
 ### Configuração e execução
 
 Copie `.env.sample` para `.env` e preencha as credenciais do Discord e do MongoDB.
@@ -67,6 +59,17 @@ Falhas de inicialização são registradas e propagadas; falhas durante comandos
 
 ### Comandos disponíveis
 
+Os comandos são organizados por responsabilidade nos cogs de `src/comandos`:
+
+| Grupo | Arquivo | Comandos |
+| --- | --- | --- |
+| Informações | `information.py` | `/ping`, `/membros`, `/info` |
+| Diversão | `fun.py` | `/decida`, `/dado` |
+| Social | `social.py` | `/abracar`, `/tapa` |
+| Ranking | `ranking.py` | `/rank` |
+
+Os grupos organizam os módulos internamente. Os comandos continuam sendo chamados diretamente, como `/tapa` e `/dado`.
+
 | Comando | Uso e validação |
 | --- | --- |
 | `/ping` | Exibe a latência do bot. |
@@ -77,7 +80,6 @@ Falhas de inicialização são registradas e propagadas; falhas durante comandos
 | `/abracar user` | Abraça o membro informado com uma imagem da API. |
 | `/tapa user` | Dá um tapa no membro informado com uma imagem da API. |
 | `/rank` | Exibe o ranking de XP, inclusive em servidores com menos de três usuários cadastrados. |
-| `/avl` | Exibe o exemplo de código C em blocos que respeitam o limite de mensagem. |
 
 `/membros`, `/info`, `/abracar`, `/tapa` e `/rank` estão disponíveis apenas em servidores.
 As mensagens e frases existentes dos comandos foram mantidas; novas respostas cobrem entradas inválidas e falhas dos serviços.
@@ -96,11 +98,10 @@ O cadastro e as atualizações de XP são serializados por servidor para preserv
 
 ### Verificação
 
-Após instalar as dependências:
+Após instalar as dependências, verifique a sintaxe dos módulos sem iniciar o bot:
 
 ```powershell
-pipenv run python -m unittest discover -v
+pipenv run python -m compileall -q main.py config.py src
 ```
 
-Os testes cobrem os nove comandos, o ciclo de vida do bot, as falhas HTTP e o tratamento de interações.
-Eles usam um servidor HTTP local e substitutos do Discord e MongoDB; não precisam de tokens ou serviços externos ativos.
+As extensões de `src/comandos` são carregadas na inicialização conforme a lista `cogs` de `main.py`.

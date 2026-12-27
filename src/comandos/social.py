@@ -8,7 +8,9 @@ from src.methods import embed_msg
 from src.services.images import ImageService
 
 
-class SocialComands(Cog, name="Social"):
+class SocialCommands(Cog, name="Social"):
+    """Interações entre membros do servidor."""
+
     def __init__(self, client: Bot):
         self.client = client  # sets the client variable so we can use it in cogs
         self.images: ImageService = client.image_service
@@ -93,5 +95,4 @@ class SocialComands(Cog, name="Social"):
 
 
 async def setup(bot: Bot):
-    # Every extension should have this function
-    await bot.add_cog(SocialComands(bot))
+    await bot.add_cog(SocialCommands(bot))

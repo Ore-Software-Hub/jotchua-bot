@@ -15,9 +15,10 @@ from src.services.images import HTTP_TIMEOUT, ImageService
 
 logger = logging.getLogger(__name__)
 cogs = [
-    "src.comandos.basic",
+    "src.comandos.information",
+    "src.comandos.fun",
     "src.comandos.social",
-    "src.comandos.rp",
+    "src.comandos.ranking",
 ]
 
 

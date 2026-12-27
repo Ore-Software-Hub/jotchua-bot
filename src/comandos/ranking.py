@@ -6,7 +6,9 @@ from discord.ext.commands import Bot, Cog
 from src.methods import embed_msg, split_lines
 
 
-class RPCommands(Cog, name="Role Play"):
+class RankingCommands(Cog, name="Ranking"):
+    """Classificação dos membros pela participação e pelo XP."""
+
     def __init__(self, client: Bot):
         self.client = client  # sets the client variable so we can use it in cogs
 
@@ -48,5 +50,4 @@ class RPCommands(Cog, name="Role Play"):
 
 
 async def setup(bot: Bot):
-    # Every extension should have this function
-    await bot.add_cog(RPCommands(bot))
+    await bot.add_cog(RankingCommands(bot))
