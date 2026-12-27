@@ -62,6 +62,16 @@ pipenv run python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Abra `http://127.0.0.1:8000` no navegador. O site usa arquivos estáticos e não precisa do bot em execução.
 
+### Publicação no GitHub Pages
+
+O workflow [pages.yml](.github/workflows/pages.yml) publica apenas o conteúdo de `docs/`.
+Ele executa em pushes na `main` quando pelo menos um arquivo em `docs/**` é alterado.
+Mudanças somente no código do bot, no README ou no próprio workflow não iniciam a publicação.
+
+No repositório, em **Settings → Pages → Build and deployment → Source**, selecione **GitHub Actions**.
+Essa seleção substitui a publicação por branch e permite que o filtro de caminhos do workflow controle os deploys.
+Veja a [configuração de workflows para Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
 > [!NOTE]
 > Os comandos são comandos de barra do Discord: digite `/` para selecioná-los. 😊
 
