@@ -1,497 +1,1043 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Jotchua-bot | Docs</title>
-        <link rel="icon" type="image/png" href="assets/jot.svg" />
-        <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/reset-css@5.0.2/reset.min.css"
-            type="text/css"
-        />
-        <link rel="stylesheet" href="./css/styles.css" type="text/css" />
-    </head>
-    <body>
-        <header>
-            <nav>
-                <a class="logo" href="">Jotchua Bot</a>
-                <a class="logo-mobile" href="">
-                    <img src="assets/jot.svg" alt="" />
-                </a>
-                <div class="links">
-                    <a class="link" href="#comandos">Comandos</a>
-                    <a class="link" href="#equipe">Equipe</a>
-                    <a
-                        href="https://discord.com/api/oauth2/authorize?client_id=1030981696528584795&permissions=0&scope=bot"
-                        target="_blank"
-                        class="btn btn-white"
-                        >Adicionar Bot</a
-                    >
-                </div>
-            </nav>
-        </header>
-        <main>
-            <section class="banner">
-                <p class="title">
-                    Um bot para Discord repleto de recursos <br />
-                    para <span id="changeText">melhorar</span> seu servidor.
-                </p>
-                <a
-                    href="https://discord.com/api/oauth2/authorize?client_id=1030981696528584795&permissions=0&scope=bot"
-                    target="_blank"
-                    class="btn btn-white btn-glow-white"
-                    >Convide Jotchua!</a
-                >
-            </section>
-            <section id="comandos" class="comandos">
-                <div class="content">
-                    <div class="jotchua-hero">
-                        <img src="assets/jotchua.jpg" alt="" />
-                        <p class="divider"></p>
-                        <p class="title">Comandos Jotchua</p>
-                    </div>
-                    <div class="comandos-class">
-                        <div class="class">
-                            <p class="title">Comandos Básicos</p>
-                            <p class="subtitle">
-                                Comandos que podem ajudar o administrador do
-                                discord com os membros ou apenas jogue um dado
-                            </p>
-                        </div>
-                        <div class="class">
-                            <p class="title">Role Play</p>
-                            <p class="subtitle">
-                                Que tal um jogo monetário? Onde todos os membros
-                                podem trabalhar, ver seu saldo e roubar?
-                            </p>
-                        </div>
-                        <div class="class">
-                            <p class="title">Social</p>
-                            <p class="subtitle">
-                                É possível dar um abraço no seu amigo ou pode
-                                simplesmente dar um socão!
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="comandos-lista">
-                <p class="title">Lista de Comandos</p>
-                <p class="subtitle">
-                    Jotchua é um aplicativo, isso significa que os comandos
-                    começam com uma barra <span>/</span>
-                </p>
-
-                <div class="comandos-container">
-                    <div class="categorias">
-                        <div
-                            class="categoria-container"
-                            data-categoria="comandos-basicos"
-                        >
-                            <span class="categoria-content mantis">
-                                Comandos Básicos
-                            </span>
-                            <span class="categoria-amount mantis-darker">
-                                4
-                            </span>
-                        </div>
-                        <div
-                            class="categoria-container"
-                            data-categoria="role-play"
-                        >
-                            <span class="categoria-content aureolin">
-                                Role Play
-                            </span>
-                            <span class="categoria-amount aureolin-darker">
-                                1
-                            </span>
-                        </div>
-                        <div
-                            class="categoria-container"
-                            data-categoria="social"
-                        >
-                            <span class="categoria-content azure">
-                                Social
-                            </span>
-                            <span class="categoria-amount azure-darker">
-                                2
-                            </span>
-                        </div>
-                    </div>
-                    <div class="detalhes" id="detalhes-container">
-                        <div id="comandos-basicos"
-                            class="comandos-basicos exibe"
-                        >
-                            <div class="detalhe-container">
-                                <p class="detalhe-title mantis">
-                                    Exibir lista dos membros
-                                </p>
-                                <div class="detalhe-content">
-                                    <span class="code">membros</span>
-                                    <span class="code-args"></span>
-                                    <p class="descricao">
-                                        Exibe uma listagem dos membros deste
-                                        servidor
-                                    </p>
-                                </div>
-                                <p class="detalhe-exemplo">
-                                    <span>&gt; usuario: /membros</span><br />
-                                    <span
-                                        >&gt; Jotchua: Membros deste
-                                        servidor:</span
-                                    ><br />
-                                    <span>fulano</span><br />
-                                    <span> ciclano</span><br />
-                                    <span> beltrano</span>
-                                </p>
-                            </div>
-                            <div class="detalhe-container">
-                                <p class="detalhe-title mantis">
-                                    Exibir informações sobre um usuário
-                                </p>
-                                <div class="detalhe-content">
-                                    <span class="code">info</span>
-                                    <span class="code-args"
-                                        >usuario | nada</span
-                                    >
-                                    <p class="descricao">
-                                        Jotchua exibe informações sobre um
-                                        usuário especificado ou sobre você, caso
-                                        não informe um usuário.
-                                    </p>
-                                </div>
-                                <p class="detalhe-exemplo">
-                                    <span>&gt; usuario: /info</span><br />
-                                    <span
-                                        >&gt; Jotchua: Informações sobre
-                                        Usuario</span
-                                    ><br />
-                                    <span>Entrou no servidor há 100 dias!</span
-                                    ><br />
-                                </p>
-                            </div>
-                            <div class="detalhe-container">
-                                <p class="detalhe-title mantis">
-                                    Jogar um Dado
-                                </p>
-                                <div class="detalhe-content">
-                                    <span class="code">dado</span>
-                                    <span class="code-args">xdY | vazio</span>
-                                    <p class="descricao">
-                                        Jotchua lança um dado dY x vezes.
-                                    </p>
-                                </div>
-                                <p class="detalhe-exemplo">
-                                    <span>&gt; usuario: /dado 1d20</span><br />
-                                    <span
-                                        >&gt; Jotchua: Eu lancei um dado 1d20
-                                        🎲<br />Lançamento 1: 10</span
-                                    >
-                                </p>
-                            </div>
-                            <div class="detalhe-container">
-                                <p class="detalhe-title mantis">
-                                    Decidir sobre algo
-                                </p>
-                                <div class="detalhe-content">
-                                    <span class="code">decida</span>
-                                    <span class="code-args"
-                                        >isso ou aquilo ou aquele</span
-                                    >
-                                    <p class="descricao">
-                                        Jotchua decide entre as opções que o
-                                        usuário passou.
-                                    </p>
-                                </div>
-                                <p class="detalhe-exemplo">
-                                    <span
-                                        >&gt; usuario: /decida melancia ou manga
-                                        ou cupuaçu</span
-                                    ><br />
-                                    <span
-                                        >&gt; Jotchua: Eu escolho acho que</span
-                                    ><br />
-                                    <span>&gt; Jotchua: melancia</span>
-                                </p>
-                            </div>
-                        </div>
-                        <div id="role-play" class="role-play">
-                            <div class="detalhe-container">
-                                <p class="detalhe-title azure">
-                                    Ranking de Usuários
-                                </p>
-                                <div class="detalhe-content">
-                                    <span class="code">rank</span>
-                                    <p class="descricao">
-                                        Exibe uma lista ordenada pelo xp de cada membro no servidor!
-                                    </p>
-                                </div>
-                                <p class="detalhe-exemplo">
-                                    <span>&gt; usuario: /rank</span
-                                    ><br />
-                                    <span
-                                        >&gt; Jotchua: 👑 Placar de Líderes 👑 <br>
-                                        Estes são os usuários que mais contribuíram para o servidor. <br>
-                                        🥇 fulano - 100 pontos - lvl 1 <br>
-                                        🥈 ciclano - 40 pontos - lvl 0 <br>
-                                        🥉 beltrano - 25 pontos - lvl 0 <br>
-                                    </span>
-                                </p>
-                            </div>
-                        </div>
-                        <div id="social" class="social">
-                            <div class="detalhe-container">
-                                <p class="detalhe-title azure">
-                                    Abraçar um usuário
-                                </p>
-                                <div class="detalhe-content">
-                                    <span class="code">abracar</span>
-                                    <span class="code-args">usuario</span>
-                                    <p class="descricao">
-                                        Você abraça o usuário informado. Que
-                                        fofo!
-                                    </p>
-                                </div>
-                                <p class="detalhe-exemplo">
-                                    <span>&gt; usuario: /abracar ciclano</span
-                                    ><br />
-                                    <span
-                                        >&gt; Jotchua: Temporada de abraços<br />
-                                        usuário abraçou ciclano, que fofo!
-                                    </span>
-                                </p>
-                            </div>
-                            <div class="detalhe-container">
-                                <p class="detalhe-title azure">
-                                    Bater em um usuário
-                                </p>
-                                <div class="detalhe-content">
-                                    <span class="code">tapa</span>
-                                    <span class="code-args">usuario</span>
-                                    <p class="descricao">
-                                        Você não se conteve e sentou a porrada
-                                        no usuario informado.
-                                    </p>
-                                </div>
-                                <p class="detalhe-exemplo">
-                                    <span>&gt; usuário: /tapa ciclano</span
-                                    ><br />
-                                    <span
-                                        >&gt; Jotchua: CHAMA PRA PORRADA<br />
-                                        usuário sentou a porrada em ciclano!
-                                    </span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section id="equipe" class="equipe">
-                <p class="title">Equipe</p>
-                <p class="subtitle">Equipe responsável pelo Jotchua!</p>
-                <div class="lista-equipe">
-                    <div class="pessoa">
-                        <a href="https://github.com/pedrozle" target="_blank">
-                            <img src="https://github.com/pedrozle.png" alt="" />
-                        </a>
-                        <p>João Pedro</p>
-                        <div class="social-links">
-                            <a
-                                href="https://twitter.com/pedrozle"
-                                target="_blank"
-                            >
-                                <svg
-                                    class="link-icon"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    fill="currentColor"
-                                    class="bi bi-twitter"
-                                    viewBox="0 0 16 16"
-                                >
-                                    <path
-                                        d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
-                                    />
-                                </svg>
-                            </a>
-                            <a
-                                href="https://linkedin.com/in/pedrozle"
-                                target="_blank"
-                            >
-                                <svg
-                                    class="link-icon"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    fill="currentColor"
-                                    class="bi bi-linkedin"
-                                    viewBox="0 0 16 16"
-                                >
-                                    <path
-                                        d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"
-                                    />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="pessoa">
-                        <a
-                            href="https://github.com/carlosdoceu"
-                            target="_blank"
-                        >
-                            <img
-                                src="https://github.com/carlosdoceu.png"
-                                alt=""
-                            />
-                        </a>
-                        <p>Carlos Omar</p>
-                        <div class="social-links">
-                            <a href="">
-                                <svg
-                                    class="link-icon"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    fill="currentColor"
-                                    class="bi bi-twitter"
-                                    viewBox="0 0 16 16"
-                                >
-                                    <path
-                                        d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
-                                    />
-                                </svg>
-                            </a>
-                            <a href="">
-                                <svg
-                                    class="link-icon"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    fill="currentColor"
-                                    class="bi bi-linkedin"
-                                    viewBox="0 0 16 16"
-                                >
-                                    <path
-                                        d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"
-                                    />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="pessoa">
-                        <a href="https://github.com/Daniel9D" target="_blank">
-                            <img src="https://github.com/Daniel9D.png" alt="" />
-                        </a>
-                        <p>Daniel Costa</p>
-                        <div class="social-links">
-                            <a href="">
-                                <svg
-                                    class="link-icon"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    fill="currentColor"
-                                    class="bi bi-twitter"
-                                    viewBox="0 0 16 16"
-                                >
-                                    <path
-                                        d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
-                                    />
-                                </svg>
-                            </a>
-                            <a href="">
-                                <svg
-                                    class="link-icon"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    fill="currentColor"
-                                    class="bi bi-linkedin"
-                                    viewBox="0 0 16 16"
-                                >
-                                    <path
-                                        d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"
-                                    />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="pessoa">
-                        <a
-                            href="https://github.com/thaniabeatriz"
-                            target="_blank"
-                        >
-                            <img
-                                src="https://github.com/thaniabeatriz.png"
-                                alt=""
-                            />
-                        </a>
-                        <p>Thânia Beatriz</p>
-                        <div class="social-links">
-                            <a href="">
-                                <svg
-                                    class="link-icon"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    fill="currentColor"
-                                    class="bi bi-twitter"
-                                    viewBox="0 0 16 16"
-                                >
-                                    <path
-                                        d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
-                                    />
-                                </svg>
-                            </a>
-                            <a href="">
-                                <svg
-                                    class="link-icon"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    fill="currentColor"
-                                    class="bi bi-linkedin"
-                                    viewBox="0 0 16 16"
-                                >
-                                    <path
-                                        d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"
-                                    />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-        <footer>
-            <div class="footer-content">
-                <div class="footer-title">
-                    <p>Jotchua Bot</p>
-                    <span>&copy; 2022-2023</span>
-                </div>
-                <div class="footer-contato">
-                    <p>Contato</p>
-                    <a href="https://twitter.com/pedrozle" target="_blank">
-                        <svg
-                            class="link-icon"
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            fill="currentColor"
-                            class="bi bi-twitter"
-                            viewBox="0 0 16 16"
-                        >
-                            <path
-                                d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
-                            />
-                        </svg>
-                        Twitter
-                    </a>
-                </div>
-                <p>v2.1.2</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f9f5" />
+    <meta
+      name="description"
+      content="Pequeno dog, grandes resenhas. Conheça os comandos do Jotchua, o bot que leva abraços, dados e diversão ao seu servidor Discord."
+    />
+    <title>Jotchua Bot — Pequeno dog. Grandes resenhas.</title>
+    <link rel="icon" type="image/svg+xml" href="assets/jot.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/scripts.js"></script>
+  </head>
+  <body id="inicio">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="icon-external" viewBox="0 0 24 24">
+          <path d="M7 17 17 7M7 7h10v10" />
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 4 4" />
+        </symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="12" rx="2" />
+          <path d="M16 8V4H4v12h4" />
+        </symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24">
+          <path d="m8 10 4 4 4-4" />
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+          <path
+            d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+          />
+        </symbol>
+        <symbol id="icon-dice" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+          <path
+            d="M7.5 7.5h.01M16.5 7.5h.01M12 12h.01M7.5 16.5h.01M16.5 16.5h.01"
+            stroke-linecap="round"
+            stroke-width="3"
+          />
+        </symbol>
+        <symbol id="icon-spark" viewBox="0 0 24 24">
+          <path
+            d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"
+          />
+        </symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v6M12 7h.01" />
+        </symbol>
+        <symbol id="icon-trophy" viewBox="0 0 24 24">
+          <path
+            d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 13v6M8 21h8M9 19h6"
+          />
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24">
+          <path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="site-header">
+      <nav class="nav-shell container" aria-label="Navegação principal">
+        <a class="brand" href="#inicio" aria-label="Jotchua Bot, início"
+          ><img src="assets/jot.svg" alt="" width="40" height="40" /><span
+            >jotchua<span class="brand-dot">.</span
+            ><small>seu novo bot favorito</small></span
+          ></a
+        >
+        <div class="nav-links" id="nav-links">
+          <a href="#comandos">Comandos</a><a href="#como-usar">Como usar</a
+          ><a href="#contribuintes">Contribuintes</a>
+        </div>
+        <div class="nav-actions">
+          <a
+            class="button button-small button-dark"
+            aria-label="Adicionar Jotchua ao Discord"
+            href="https://discord.com/oauth2/authorize?client_id=1030981696528584795&amp;permissions=0&amp;scope=bot%20applications.commands"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span>Adicionar ao Discord</span
+            ><svg class="icon" aria-hidden="true">
+              <use href="#icon-external"></use></svg></a
+          ><button
+            class="menu-toggle icon-button"
+            type="button"
+            aria-label="Abrir menu"
+            aria-controls="nav-links"
+            aria-expanded="false"
+          >
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-menu"></use>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main id="conteudo">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">
+            <span class="tiny-dot"></span> FEIO E FOFO. DO JEITINHO CERTO.
+          </p>
+          <h1 id="hero-title">
+            Pequeno dog.<br />Grandes<br /><span class="accent-word"
+              >resenhas<svg viewBox="0 0 380 18" aria-hidden="true">
+                <path d="M3 12Q180-4 375 9" /></svg
+              >.</span
+            >
+          </h1>
+          <p class="hero-description">
+            Um abraço, um dado ou um tapão. O Jotchua deixa os dias no seu
+            servidor muito menos iguais.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button button-blue"
+              href="https://discord.com/oauth2/authorize?client_id=1030981696528584795&amp;permissions=0&amp;scope=bot%20applications.commands"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Levar pro meu servidor
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-external"></use></svg></a
+            ><a class="text-link" href="#comandos"
+              >Conhecer os comandos <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <div class="hero-facts">
+            <div>
+              <strong>08<span> comandos</span></strong>
+              <p>pra tirar o chat do silêncio</p>
             </div>
-        </footer>
-        <script type="module" src="js/scripts.js"></script>
-    </body>
+            <div>
+              <strong>04<span> categorias</span></strong>
+              <p>um jeito pra cada momento</p>
+            </div>
+            <span class="handwritten"
+              >muito prazer,<br />eu sou o Jotchua!
+              <span aria-hidden="true">↗</span></span
+            >
+          </div>
+        </div>
+        <div class="hero-art" data-reveal>
+          <div class="art-orbit" aria-hidden="true"></div>
+          <span class="art-spark spark-one" aria-hidden="true">✳</span
+          ><span class="art-spark spark-two" aria-hidden="true">✦</span>
+          <div class="mascot-photo">
+            <div class="photo-bar">
+              <span></span><span>jotchua.jpg</span><span>♡</span>
+            </div>
+            <img
+              src="assets/jotchua.jpg"
+              alt="Jotchua, um cachorrinho de terno pronto para a resenha"
+              width="1080"
+              height="1092"
+              fetchpriority="high"
+            />
+            <div class="photo-caption">
+              <span>cara de quem não fez nada</span
+              ><span aria-hidden="true">:)</span>
+            </div>
+          </div>
+          <span class="mascot-sticker" aria-hidden="true"
+            >100%<br /><strong>JOTCHUA</strong></span
+          >
+          <div class="demo-card">
+            <div class="demo-heading">
+              <span class="demo-dots" aria-hidden="true"
+                ><i></i><i></i><i></i></span
+              ><span>UMA PRÉVIA DA RESENHA</span
+              ><span aria-hidden="true">↗</span>
+            </div>
+            <div class="demo-message">
+              <img src="assets/jotchua.jpg" alt="" width="38" height="38" />
+              <div>
+                <span class="bot-name"
+                  >Jotchua <span class="app-tag">APP</span></span
+                >
+                <p id="demo-response" aria-live="polite">
+                  Escolha um botão. Eu cuido do resto. 🐾
+                </p>
+              </div>
+            </div>
+            <div class="demo-actions">
+              <button type="button" data-demo="abracar">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-heart"></use>
+                </svg>
+                Me dá um abraço</button
+              ><button type="button" data-demo="dado">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-dice"></use>
+                </svg>
+                Rola um dado
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="personality-strip" aria-hidden="true">
+        <div class="container">
+          <span>UM POUCO DE CARINHO</span><span>✳</span
+          ><span>UMA PITADA DE CAOS</span><span>✳</span
+          ><span>MUITA RESENHA</span><span>✳</span><span>ESSE É O JOTCHUA</span>
+        </div>
+      </div>
+      <section
+        id="comandos"
+        class="catalog section-space"
+        aria-labelledby="catalog-title"
+      >
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow">01 / O QUE ELE FAZ</p>
+              <h2 id="catalog-title">
+                Pequenos comandos.<br /><span class="muted-heading"
+                  >Bons momentos.</span
+                >
+              </h2>
+            </div>
+            <p>Escolha o clima da conversa.<br />Tem um comando pra isso.</p>
+          </div>
+          <div class="catalog-toolbar" data-reveal>
+            <div class="category-list" aria-label="Categorias de comandos">
+              <button
+                class="category-button"
+                type="button"
+                id="categoria-informacoes"
+                data-categoria="informacoes"
+                aria-controls="informacoes"
+                aria-expanded="true"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-info"></use></svg
+                ><span>Informações</span><span class="category-count">3</span>
+              </button>
+              <button
+                class="category-button"
+                type="button"
+                id="categoria-diversao"
+                data-categoria="diversao"
+                aria-controls="diversao"
+                aria-expanded="false"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-dice"></use></svg
+                ><span>Diversão</span><span class="category-count">2</span>
+              </button>
+              <button
+                class="category-button"
+                type="button"
+                id="categoria-social"
+                data-categoria="social"
+                aria-controls="social"
+                aria-expanded="false"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-heart"></use></svg
+                ><span>Social</span><span class="category-count">2</span>
+              </button>
+              <button
+                class="category-button"
+                type="button"
+                id="categoria-ranking"
+                data-categoria="ranking"
+                aria-controls="ranking"
+                aria-expanded="false"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-trophy"></use></svg
+                ><span>Ranking</span><span class="category-count">1</span>
+              </button>
+            </div>
+            <label class="search-field"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-search"></use></svg
+              ><span class="sr-only">Buscar comandos</span
+              ><input
+                id="command-search"
+                type="search"
+                aria-label="Buscar comandos"
+                aria-keyshortcuts="/"
+                placeholder="Qual é a boa de hoje?"
+                autocomplete="off"
+              /><kbd aria-hidden="true">/</kbd></label
+            >
+          </div>
+          <div class="catalog-meta">
+            <p id="search-status" aria-live="polite">
+              3 comandos em Informações
+            </p>
+            <p><span class="optional-marker">[ ]</span> argumento opcional</p>
+          </div>
+          <div id="command-results">
+            <section
+              id="informacoes"
+              class="comandos-grupo command-grid"
+              aria-labelledby="categoria-informacoes"
+            >
+              <article
+                class="command-card"
+                id="comando-ping"
+                data-comando="ping"
+              >
+                <div class="command-top">
+                  <code class="command-name">/ping</code
+                  ><span class="scope">Onde você estiver</span>
+                </div>
+                <h3>Verificar a latência</h3>
+                <p class="command-description">
+                  Mostra a latência do bot em milissegundos.
+                </p>
+                <div class="command-usage">
+                  <span>COMO USAR</span><code>/ping </code>
+                </div>
+                <details class="command-example">
+                  <summary>
+                    Ver em ação
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-chevron"></use>
+                    </svg>
+                  </summary>
+                  <div class="example-body">
+                    <div class="example-input">
+                      <code>/ping</code
+                      ><button
+                        class="copy-button"
+                        type="button"
+                        data-copy="/ping"
+                        aria-label="Copiar exemplo de /ping"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="example-reply">
+                      <img
+                        src="assets/jotchua.jpg"
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                      />
+                      <div>
+                        <span class="bot-name"
+                          >Jotchua <span class="app-tag">APP</span></span
+                        >
+                        <p>Pong! In 42ms</p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </article>
+              <article
+                class="command-card"
+                id="comando-membros"
+                data-comando="membros"
+              >
+                <div class="command-top">
+                  <code class="command-name">/membros</code
+                  ><span class="scope">No servidor</span>
+                </div>
+                <h3>Todo mundo por aqui</h3>
+                <p class="command-description">
+                  Lista os membros do servidor. Listagens longas são divididas
+                  em mensagens.
+                </p>
+                <div class="command-usage">
+                  <span>COMO USAR</span><code>/membros </code>
+                </div>
+                <details class="command-example">
+                  <summary>
+                    Ver em ação
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-chevron"></use>
+                    </svg>
+                  </summary>
+                  <div class="example-body">
+                    <div class="example-input">
+                      <code>/membros</code
+                      ><button
+                        class="copy-button"
+                        type="button"
+                        data-copy="/membros"
+                        aria-label="Copiar exemplo de /membros"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="example-reply">
+                      <img
+                        src="assets/jotchua.jpg"
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                      />
+                      <div>
+                        <span class="bot-name"
+                          >Jotchua <span class="app-tag">APP</span></span
+                        >
+                        <p>
+                          Membros deste servidor:<br />fulano<br />ciclano<br />beltrano
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </article>
+              <article
+                class="command-card"
+                id="comando-info"
+                data-comando="info"
+              >
+                <div class="command-top">
+                  <code class="command-name">/info</code
+                  ><span class="scope">No servidor</span>
+                </div>
+                <h3>Conheça um membro</h3>
+                <p class="command-description">
+                  Exibe o avatar e o tempo no servidor. Sem user, consulta suas
+                  próprias informações.
+                </p>
+                <div class="command-usage">
+                  <span>COMO USAR</span><code>/info [user]</code>
+                </div>
+                <details class="command-example">
+                  <summary>
+                    Ver em ação
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-chevron"></use>
+                    </svg>
+                  </summary>
+                  <div class="example-body">
+                    <div class="example-input">
+                      <code>/info user:@fulano</code
+                      ><button
+                        class="copy-button"
+                        type="button"
+                        data-copy="/info user:@fulano"
+                        aria-label="Copiar exemplo de /info"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="example-reply">
+                      <img
+                        src="assets/jotchua.jpg"
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                      />
+                      <div>
+                        <span class="bot-name"
+                          >Jotchua <span class="app-tag">APP</span></span
+                        >
+                        <p>
+                          Informações sobre fulano<br />Entrou no servidor há
+                          100 dias!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            </section>
+            <section
+              id="diversao"
+              class="comandos-grupo command-grid"
+              aria-labelledby="categoria-diversao"
+            >
+              <article
+                class="command-card"
+                id="comando-decida"
+                data-comando="decida"
+              >
+                <div class="command-top">
+                  <code class="command-name">/decida</code
+                  ><span class="scope">Onde você estiver</span>
+                </div>
+                <h3>A dúvida deixa com ele</h3>
+                <p class="command-description">
+                  Pizza ou pão de queijo? Separe as opções por ou e deixe o
+                  Jotchua decidir. Opções vazias são rejeitadas.
+                </p>
+                <div class="command-usage">
+                  <span>COMO USAR</span><code>/decida choices</code>
+                </div>
+                <details class="command-example">
+                  <summary>
+                    Ver em ação
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-chevron"></use>
+                    </svg>
+                  </summary>
+                  <div class="example-body">
+                    <div class="example-input">
+                      <code>/decida choices:pizza ou pão de queijo</code
+                      ><button
+                        class="copy-button"
+                        type="button"
+                        data-copy="/decida choices:pizza ou pão de queijo"
+                        aria-label="Copiar exemplo de /decida"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="example-reply">
+                      <img
+                        src="assets/jotchua.jpg"
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                      />
+                      <div>
+                        <span class="bot-name"
+                          >Jotchua <span class="app-tag">APP</span></span
+                        >
+                        <p>Eu escolho acho que<br />pão de queijo</p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </article>
+              <article
+                class="command-card"
+                id="comando-dado"
+                data-comando="dado"
+              >
+                <div class="command-top">
+                  <code class="command-name">/dado</code
+                  ><span class="scope">Onde você estiver</span>
+                </div>
+                <h3>Que a sorte esteja com você</h3>
+                <p class="command-description">
+                  Use XdY: de 1 a 100 dados e de 1 a 100000000 lados. Sem dice,
+                  lança 1d6. Resultados longos são divididos em mensagens.
+                </p>
+                <div class="command-usage">
+                  <span>COMO USAR</span><code>/dado [dice]</code>
+                </div>
+                <details class="command-example">
+                  <summary>
+                    Ver em ação
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-chevron"></use>
+                    </svg>
+                  </summary>
+                  <div class="example-body">
+                    <div class="example-input">
+                      <code>/dado dice:2d10</code
+                      ><button
+                        class="copy-button"
+                        type="button"
+                        data-copy="/dado dice:2d10"
+                        aria-label="Copiar exemplo de /dado"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="example-reply">
+                      <img
+                        src="assets/jotchua.jpg"
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                      />
+                      <div>
+                        <span class="bot-name"
+                          >Jotchua <span class="app-tag">APP</span></span
+                        >
+                        <p>
+                          Eu lancei um dado 2d10 🎲<br />Lançamento 1: 4.<br />Lançamento
+                          2: 8.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            </section>
+            <section
+              id="social"
+              class="comandos-grupo command-grid"
+              aria-labelledby="categoria-social"
+            >
+              <article
+                class="command-card"
+                id="comando-abracar"
+                data-comando="abracar"
+              >
+                <div class="command-top">
+                  <code class="command-name">/abracar</code
+                  ><span class="scope">No servidor</span>
+                </div>
+                <h3>Um abraço faz bem</h3>
+                <p class="command-description">
+                  Informe um membro para dar aquele abraço. Vem com uma imagem
+                  para deixar o momento ainda melhor.
+                </p>
+                <div class="command-usage">
+                  <span>COMO USAR</span><code>/abracar user</code>
+                </div>
+                <details class="command-example">
+                  <summary>
+                    Ver em ação
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-chevron"></use>
+                    </svg>
+                  </summary>
+                  <div class="example-body">
+                    <div class="example-input">
+                      <code>/abracar user:@ciclano</code
+                      ><button
+                        class="copy-button"
+                        type="button"
+                        data-copy="/abracar user:@ciclano"
+                        aria-label="Copiar exemplo de /abracar"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="example-reply">
+                      <img
+                        src="assets/jotchua.jpg"
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                      />
+                      <div>
+                        <span class="bot-name"
+                          >Jotchua <span class="app-tag">APP</span></span
+                        >
+                        <p>
+                          Temporada de Abraços!<br />@fulano acaba de dar um
+                          abraço em @ciclano
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </article>
+              <article
+                class="command-card"
+                id="comando-tapa"
+                data-comando="tapa"
+              >
+                <div class="command-top">
+                  <code class="command-name">/tapa</code
+                  ><span class="scope">No servidor</span>
+                </div>
+                <h3>Resolve na base do meme</h3>
+                <p class="command-description">
+                  A resenha ficou séria? Informe o membro que vai receber o
+                  tapão virtual.
+                </p>
+                <div class="command-usage">
+                  <span>COMO USAR</span><code>/tapa user</code>
+                </div>
+                <details class="command-example">
+                  <summary>
+                    Ver em ação
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-chevron"></use>
+                    </svg>
+                  </summary>
+                  <div class="example-body">
+                    <div class="example-input">
+                      <code>/tapa user:@ciclano</code
+                      ><button
+                        class="copy-button"
+                        type="button"
+                        data-copy="/tapa user:@ciclano"
+                        aria-label="Copiar exemplo de /tapa"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="example-reply">
+                      <img
+                        src="assets/jotchua.jpg"
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                      />
+                      <div>
+                        <span class="bot-name"
+                          >Jotchua <span class="app-tag">APP</span></span
+                        >
+                        <p>
+                          CAI NA PORRADA!<br />@fulano estapeou com vontade
+                          @ciclano
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            </section>
+            <section
+              id="ranking"
+              class="comandos-grupo command-grid"
+              aria-labelledby="categoria-ranking"
+            >
+              <article
+                class="command-card"
+                id="comando-rank"
+                data-comando="rank"
+              >
+                <div class="command-top">
+                  <code class="command-name">/rank</code
+                  ><span class="scope">No servidor</span>
+                </div>
+                <h3>Quem movimenta o servidor?</h3>
+                <p class="command-description">
+                  Veja o placar por XP, com destaque para os três primeiros.
+                  Também funciona com menos de três membros cadastrados.
+                </p>
+                <div class="command-usage">
+                  <span>COMO USAR</span><code>/rank </code>
+                </div>
+                <details class="command-example">
+                  <summary>
+                    Ver em ação
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-chevron"></use>
+                    </svg>
+                  </summary>
+                  <div class="example-body">
+                    <div class="example-input">
+                      <code>/rank</code
+                      ><button
+                        class="copy-button"
+                        type="button"
+                        data-copy="/rank"
+                        aria-label="Copiar exemplo de /rank"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="example-reply">
+                      <img
+                        src="assets/jotchua.jpg"
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                      />
+                      <div>
+                        <span class="bot-name"
+                          >Jotchua <span class="app-tag">APP</span></span
+                        >
+                        <p>
+                          👑 Placar de Líderes 👑<br />Estes são os usuários que
+                          mais contribuíram para o servidor.<br />🥇 fulano -
+                          100 pontos - lvl 1<br />🥈 ciclano - 40 pontos - lvl
+                          0<br />🥉 beltrano - 25 pontos - lvl 0
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            </section>
+          </div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span aria-hidden="true">:/</span>
+            <h3>Esse eu ainda não aprendi.</h3>
+            <p>Tente outro nome, como abraço, dado ou ranking.</p>
+            <button class="button button-dark" type="button" id="reset-search">
+              Ver os comandos
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg>
+            </button>
+          </div>
+          <noscript
+            ><p class="noscript-note">
+              Todos os comandos estão listados acima. Ative o JavaScript para
+              usar a busca e os filtros.
+            </p></noscript
+          >
+        </div>
+      </section>
+      <section
+        id="como-usar"
+        class="how-section container"
+        aria-labelledby="how-title"
+        data-reveal
+      >
+        <div class="how-intro">
+          <p class="eyebrow">02 / SEM COMPLICAÇÃO</p>
+          <h2 id="how-title">Chegou.<br />Já é de casa.</h2>
+          <a
+            href="https://discord.com/oauth2/authorize?client_id=1030981696528584795&amp;permissions=0&amp;scope=bot%20applications.commands"
+            class="button button-lime"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Convidar o Jotchua
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-external"></use></svg
+          ></a>
+        </div>
+        <ol class="steps">
+          <li>
+            <span>01</span>
+            <div>
+              <h3>Abra a porta</h3>
+              <p>Adicione o Jotchua ao seu servidor pelo Discord.</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>Digite uma barra</h3>
+              <p>Use <code>/</code> no chat para encontrar os comandos.</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>Deixe a resenha rolar</h3>
+              <p>Escolha um comando, informe os argumentos e divirta-se.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section
+        id="contribuintes"
+        class="contributors section-space"
+        aria-labelledby="contributors-title"
+      >
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow">03 / QUEM FAZ ACONTECER</p>
+              <h2 id="contributors-title">
+                Contribuintes.<br /><span class="muted-heading"
+                  >Mais gente. Mais ideias.</span
+                >
+              </h2>
+            </div>
+            <div class="contributors-intro">
+              <p>
+                Contribuintes que ajudam a dar vida<br />a esse cachorrinho de
+                terno.
+              </p>
+              <a
+                class="text-link"
+                href="https://github.com/Ore-Software-Hub/jotchua-bot/blob/main/CONTRIBUTING.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Faça parte também
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-external"></use></svg
+              ></a>
+            </div>
+          </div>
+          <h3 class="contributors-label">Contribuintes <span>04</span></h3>
+          <div class="contributors-grid">
+            <a
+              class="contributor-card"
+              href="https://github.com/pedrozle"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="contributor-number">01</span
+              ><img
+                src="https://github.com/pedrozle.png"
+                alt=""
+                loading="lazy"
+                width="80"
+                height="80"
+              />
+              <h3>João Pedro</h3>
+              <span class="contributor-handle">@pedrozle</span
+              ><span class="contributor-link"
+                >Ver no GitHub
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-external"></use></svg
+              ></span>
+            </a>
+            <a
+              class="contributor-card"
+              href="https://github.com/carlosdoceu"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="contributor-number">02</span
+              ><img
+                src="https://github.com/carlosdoceu.png"
+                alt=""
+                loading="lazy"
+                width="80"
+                height="80"
+              />
+              <h3>Carlos Omar</h3>
+              <span class="contributor-handle">@carlosdoceu</span
+              ><span class="contributor-link"
+                >Ver no GitHub
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-external"></use></svg
+              ></span>
+            </a>
+            <a
+              class="contributor-card"
+              href="https://github.com/Daniel9D"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="contributor-number">03</span
+              ><img
+                src="https://github.com/Daniel9D.png"
+                alt=""
+                loading="lazy"
+                width="80"
+                height="80"
+              />
+              <h3>Daniel Costa</h3>
+              <span class="contributor-handle">@Daniel9D</span
+              ><span class="contributor-link"
+                >Ver no GitHub
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-external"></use></svg
+              ></span>
+            </a>
+            <a
+              class="contributor-card"
+              href="https://github.com/thaniabeatriz"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <span class="contributor-number">04</span
+              ><img
+                src="https://github.com/thaniabeatriz.png"
+                alt=""
+                loading="lazy"
+                width="80"
+                height="80"
+              />
+              <h3>Thânia Beatriz</h3>
+              <span class="contributor-handle">@thaniabeatriz</span
+              ><span class="contributor-link"
+                >Ver no GitHub
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-external"></use></svg
+              ></span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="closing-section container" data-reveal>
+        <span class="closing-spark" aria-hidden="true">✳</span>
+        <p>O próximo membro favorito<br />do seu servidor tem quatro patas.</p>
+        <a
+          class="button button-blue"
+          href="https://discord.com/oauth2/authorize?client_id=1030981696528584795&amp;permissions=0&amp;scope=bot%20applications.commands"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Bora, Jotchua!
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-external"></use></svg
+        ></a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="brand" href="#inicio"
+          ><img src="assets/jot.svg" alt="" width="36" height="36" /><span
+            >jotchua<span class="brand-dot">.</span></span
+          ></a
+        >
+        <p>Feio e fofo. Feito pra estar junto.</p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/Ore-Software-Hub/jotchua-bot"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-external"></use></svg></a
+          ><a href="#contribuintes">Contribuintes</a
+          ><a
+            href="https://twitter.com/pedrozle"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Contato
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-external"></use></svg
+          ></a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="current-year">2026</span> Jotchua Bot</span
+        ><a href="#inicio">De volta ao topo ↑</a
+        ><span>feito com carinho e um pouco de caos.</span>
+      </div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite" id="toast"></div>
+  </body>
 </html>
