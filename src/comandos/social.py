@@ -41,7 +41,7 @@ class SocialCommands(Cog, name="Social"):
         desc_content = f"<@{interaction.user.id}> {random.choice(frases)} <@{user.id}>"
         footer = f"Abraçou em {datetime.now().strftime('%d-%m-%Y')}"
 
-        img_url = await self.images.get_image("https://api.waifu.pics/sfw/hug")
+        img_url = await self.images.get_image("https://ivoid.web.id/api/hug")
 
         embed = embed_msg(
             icon_header=icon_header,

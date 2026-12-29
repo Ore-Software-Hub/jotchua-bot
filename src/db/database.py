@@ -62,18 +62,28 @@ class DB:
                 {"id": member_id}, {"$setOnInsert": user.__dict__}, upsert=True
             )
 
-    def record_message(self, guild_id: int, name: str, member_id: str) -> None:
+    def record_message(
+        self, guild_id: int, name: str, member_id: str
+    ) -> None:
         collection = self.get_collection(str(guild_id))
-        user = collection.find_one({"id": member_id}, {"_id": 0})
-        if user is None:
-            model = UserModel(name, member_id)
-            collection.update_one(
-                {"id": member_id}, {"$setOnInsert": model.__dict__}, upsert=True
-            )
-        else:
-            model = UserModel(**user)
-            model.add_xp(5)
-            collection.update_one({"id": member_id}, {"$set": model.__dict__})
+
+        user = collection.find_one(
+            {"id": member_id}, {"_id": 0}
+        )
+
+        model = (
+            UserModel(**user)
+            if user is not None
+            else UserModel(name, member_id)
+        )
+
+        model.add_xp(5)
+
+        collection.update_one(
+            {"id": member_id},
+            {"$set": model.__dict__},
+            upsert=True
+        )
 
     def ranked_users(self, guild_id: int) -> list[dict]:
         collection = self.get_collection(str(guild_id))

@@ -8,11 +8,12 @@ class UserModel:
         self.money = money
         self.xp_limit = xp_limit
 
-    def add_xp(self, points):
+    def add_xp(self, points: int):
         self.xp += points
-        if self.xp >= self.xp_limit:
+
+        while self.xp >= self.xp_limit:
             self.level_up()
 
     def level_up(self):
         self.level += 1
-        self.xp_limit =  int(self.xp_limit * 2.5)
+        self.xp_limit = 100 * (self.level + 1) ** 2
